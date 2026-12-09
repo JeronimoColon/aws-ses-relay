@@ -238,7 +238,7 @@ dependencies = [
 
 [[package]]
 name = "aws-ses-relay"
-version = "0.1.8"
+version = "0.1.9"
 dependencies = [
  "aws-config",
  "aws-sdk-s3",

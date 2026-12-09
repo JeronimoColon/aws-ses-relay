@@ -5,6 +5,35 @@ All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.9] - 2026-12-09
+
+### Security
+
+- Fixed RUSTSEC-2026-0650 (parsing a `serde_json::Value` from untrusted input
+  can overflow the stack), RUSTSEC-2026-0649 (a `RawValue` read from a map
+  skips JSON validation), and RUSTSEC-2026-0659 (a `bool` map key can produce
+  a non-UTF-8 error message) by updating serde_json to 1.0.157. The function
+  parses the SES event straight into typed structs, never uses `RawValue`,
+  and parses a `Value` only from its own `FORWARD_MAPPING` setting, so this
+  update is a precaution that keeps the dependency audit clean.
+- Moved off versions that were withdrawn from crates.io: serde, serde_core,
+  and serde_derive 1.0.229 (now 1.0.230) and pin-project-lite 0.2.17 (now
+  0.2.19, whose macro no longer accepts code that breaks the pinning drop
+  guarantee).
+
+### Changed
+
+- AWS SDK: aws-config 1.14.0, aws-sdk-s3 1.164.0, and aws-sdk-sesv2 1.151.0
+  (now also the minimum versions in Cargo.toml), plus the AWS smithy runtime
+  crates that move with them (aws-smithy-runtime 1.17.0, aws-smithy-types
+  1.10.0, aws-sigv4 1.7.0). The AWS crates no longer use http 0.2, so it is
+  gone from the build.
+- serde 1.0.230 and serde_json 1.0.157 are now the minimum versions in
+  Cargo.toml.
+- http 1.6.0.
+- Built with Rust 1.100.1.
+- Refreshed the pinned taiki-e/install-action to 2.90.12.
+
 ## [0.1.8] - 2026-11-26
 
 ### Security
@@ -162,6 +191,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI (build, test, clippy, format, coverage floor, dependency audit) and a
   tag-triggered release pipeline that publishes the ARM64 Lambda package.
 
+[0.1.9]: https://github.com/JeronimoColon/aws-ses-relay/releases/tag/v0.1.9
 [0.1.8]: https://github.com/JeronimoColon/aws-ses-relay/releases/tag/v0.1.8
 [0.1.7]: https://github.com/JeronimoColon/aws-ses-relay/releases/tag/v0.1.7
 [0.1.6]: https://github.com/JeronimoColon/aws-ses-relay/releases/tag/v0.1.6

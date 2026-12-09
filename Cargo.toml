@@ -1,6 +1,6 @@
 [package]
 name = "aws-ses-relay"
-version = "0.1.8"
+version = "0.1.9"
 edition = "2021"
 license = "MIT"
 description = "AWS Lambda that forwards inbound SES email to configured destinations."
@@ -28,22 +28,22 @@ strip = true
 #   developer machines. On Lambda, credentials come from the execution role.
 # .github/scripts/check-sdk-feature-pin.sh fails if these lists drift from the
 # crates' current defaults.
-aws-config = { version = "1.13.4", default-features = false, features = [
+aws-config = { version = "1.14.0", default-features = false, features = [
     "default-https-client",
     "rt-tokio",
 ] }
-aws-sdk-s3 = { version = "1.162.0", default-features = false, features = [
+aws-sdk-s3 = { version = "1.164.0", default-features = false, features = [
     "http-1x",
     "default-https-client",
     "rt-tokio",
 ] }
-aws-sdk-sesv2 = { version = "1.150.0", default-features = false, features = [
+aws-sdk-sesv2 = { version = "1.151.0", default-features = false, features = [
     "default-https-client",
     "rt-tokio",
 ] }
 lambda_runtime = "1.5.0"
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 thiserror = "2.0.21"
 tokio = { version = "1.54.1", features = ["macros", "rt"] }
 tracing = "0.1.44"
