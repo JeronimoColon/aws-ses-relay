@@ -1,10 +1,15 @@
 version: 2
+# Every entry waits 10 days after a release before proposing it, so a
+# compromised version has time to be found and pulled from the registry
+# first. Cooldowns never delay Dependabot security updates.
 updates:
   # Rust dependencies.
   - package-ecosystem: cargo
     directory: "/"
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 10
     open-pull-requests-limit: 10
     commit-message:
       prefix: chore
@@ -23,6 +28,8 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 10
     commit-message:
       prefix: chore
 
@@ -31,5 +38,7 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 10
     commit-message:
       prefix: ci
