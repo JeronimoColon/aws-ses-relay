@@ -48,7 +48,7 @@ jobs:
       # `--break-system-packages` satisfies PEP 668 on the runner's externally
       # managed Python.
       - name: Install cargo-lambda and Zig
-        run: pip3 install --break-system-packages 'cargo-lambda==1.9.2' 'ziglang==0.14.0'
+        run: pip3 install --break-system-packages 'cargo-lambda==1.9.2' 'ziglang==0.16.0'
 
       # Zero warnings is a release gate, but cargo-lambda cannot take -D warnings:
       # RUSTFLAGS would replace its own -C target-cpu. So the step fails if the
